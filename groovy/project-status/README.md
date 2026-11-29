@@ -1,49 +1,33 @@
 # Project Status & Archive Report Dashboard
 
-This directory contains Groovy scripts designed for Atlassian Jira Data Center & Server (ScriptRunner) to perform project status audits, epic progress tracking, and archival metrics reporting.
+This directory contains Groovy scripts designed for Atlassian Jira Data Center & Server (ScriptRunner) to perform project status audits, track epic progress and sprint activity, and report on active and archived projects through a self-contained HTML dashboard.
 
----
+🚀 Overview
+The scripts in this section help Jira administrators monitor active projects, review epic completion and overdue dates, track active sprint activity, and inspect archived project metrics. The responsive dashboard includes interactive filtering and sorting, project category grouping, and direct access to selected issue attachments.
 
-## 🚀 Overview
+📋 1. Project Status & Archive Report (ProjectStatusAndArchiveReport.groovy)
+This script audits active and archived Jira projects, summarizes project details and epic progress, identifies overdue epics, tracks active sprints, and renders a clean HTML dashboard.
 
-The scripts in this section help Jira administrators gain full visibility over active and archived projects. It extracts real-time sprint data, epic completion percentages, overdue deadlines, and project documentation directly into a self-contained, interactive RTL dashboard rendered via a ScriptRunner custom REST endpoint.
+✨ Key Features
+- Epics Progress & Overdue Tracking
+- Sprint Activity Monitoring
+- Project Archival Metrics & Category Grouping
+- Attachment Audit & Direct Access
+- Self-Contained RTL Dashboard with interactive filtering & sorting
 
----
+🛠️ Prerequisites & Dependencies
+- Atlassian Jira Data Center / Server (Tested on Jira DC v11+)
+- Adaptavist ScriptRunner for Jira installed and licensed.
+- Jira Administrator permissions.
 
-## 📋 1. Project Status & Archive Report (`ProjectStatusReport.groovy`)
+⚙️ Configuration & Installation
+- Navigate to Manage apps -> ScriptRunner -> REST Endpoints.
+- Create a new Custom REST Endpoint and paste the contents of `ProjectStatusAndArchiveReport.groovy` into the script editor.
+- Endpoint name: `projectwithdesc`
+- Method: `GET`
+- Configure `EXCLUDED_PROJECT_KEYS` in the script to omit projects from the report.
+- Save and enable the endpoint. Configure access according to your organization's security policy.
+- Access URL: `https://<your-jira-base-url>/rest/scriptrunner/latest/custom/projectwithdesc`
 
-This script audits all Jira projects, groups them by project category, tracks active sprints and overdue epics, logs due-date revision histories, and outputs a complete responsive HTML/JS dashboard.
-
----
-
-## ✨ Key Features
-
-- **Epics Progress & Overdue Tracking:** Automatically calculates completion rates based on issue resolution status and highlights overdue epics along with due-date change history.
-- **Sprint Activity Monitoring:** Detects active sprints across projects in real-time.
-- **Project Archival Metrics:** Segregates active vs. archived projects with dynamic rate calculations and last-update audit (within 7/30 days).
-- **Document & Attachment Audit:** Aggregates linked project attachments (PDF, DOCX, XLSX, PPTX) accessible via embedded modal dialogs.
-- **Interactive RTL Dashboard:** Clean, self-contained dashboard with fast client-side filtering, sorting, and stats cards.
-- **Configurable Exclusions:** Easily exclude maintenance or continuous projects from the scan list.
-
----
-
-## 🛠️ Prerequisites & Dependencies
-
-- **Atlassian Jira Data Center / Server** (Tested on Jira DC v11+)
-- **Adaptavist ScriptRunner for Jira** installed and licensed.
-- **Jira System Administrator** permissions to register REST endpoints.
-
----
-
-## ⚙️ Configuration & Installation
-
-1. Navigate to **Jira Administration** ➔ **Manage apps** ➔ **ScriptRunner** ➔ **REST Endpoints**.
-2. Click **Add Endpoint** ➔ select **Custom Endpoint**.
-3. Set the endpoint details:
-   - **HTTP Method:** `GET`
-   - **Endpoint Name:** `projectwithdesc`
-4. Paste the content of `ProjectStatusReport.groovy` into the script editor.
-5. In the top section of the script, customize `EXCLUDED_PROJECT_KEYS` to exclude your ongoing/internal projects:
-```groovy
-   def EXCLUDED_PROJECT_KEYS = ['PROJ1', 'PROJ2'] // Add keys to ignore
-   
+🛡️ License
+Distributed under the MIT License - Author: Nasim Navaei
